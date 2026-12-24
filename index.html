@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARNF | Portfólio Pessoal</title>
+
+  <!-- Fontes Modernas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <!-- SDK do Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --bg-dark: #06080d;
+      --bg-card: rgba(17, 22, 35, 0.68);
+      --primary: #00f0ff;
+      --secondary: #7000ff;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-glass: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Camada opcional para imagem de fundo vinda do Cloudinary */
+    #bg-image-layer {
+      position: fixed;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.22;
+      z-index: 0;
+      pointer-events: none;
+      transition: background-image 0.5s ease;
+    }
+
+    /* Fundo com partículas em Canvas */
+    #particles-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Luz ambiente que segue o cursor */
+    .cursor-glow {
+      position: fixed;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, color-mix(in srgb, var(--primary) 16%, transparent) 0%, color-mix(in srgb, var(--secondary) 6%, transparent) 45%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: transform 0.08s ease-out;
+    }
+
+    /* Esferas de luz flutuantes no fundo */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      z-index: 0;
+      opacity: 0.35;
+      animation: floatOrb 12s infinite alternate ease-in-out;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 350px;
+      height: 350px;
+      background: var(--secondary);
+      top: -80px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--primary);
+      bottom: -80px;
+      right: -80px;
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 40px) scale(1.15); }
+    }
+
+    /* Container principal */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Header / Navegação */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      animation: slideDown 0.8s ease forwards;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      background: linear-gradient(90deg, var(--primary), #fff, var(--secondary));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 4s linear infinite;
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      padding: 6px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 10px #f59e0b;
+      animation: pulse 2s infinite;
+    }
+
+    .status-dot.online {
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+    }
+
+    /* Seção Hero */
+    .hero {
+      text-align: center;
+      margin: 4rem 0 3rem;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 40px color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .typewriter-wrapper {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--text-muted);
+      min-height: 2.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    #typewriter {
+      color: var(--primary);
+      font-weight: 600;
+      border-right: 2px solid var(--primary);
+      padding-right: 5px;
+      animation: blinkCursor 0.75s step-end infinite;
+    }
+
+    /* Grid de Módulos */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      padding: 2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 200px;
+      animation: cardReveal 0.6s ease forwards;
+    }
+
+    .module-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 14%, transparent), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .module-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: color-mix(in srgb, var(--primary) 50%, transparent);
+      box-shadow: 0 20px 40px -15px color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+
+    .module-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+
+    .card-tag.soon {
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text-muted);
+      border-color: rgba(148, 163, 184, 0.2);
+    }
+
+    .module-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .module-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .card-arrow {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      transition: gap 0.2s ease;
+    }
+
+    .module-card:hover .card-arrow {
+      gap: 12px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.5rem 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-glass);
+    }
+
+    /* Animações */
+    @keyframes shine { to { background-position: 200% center; } }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.6; }
+    }
+    @keyframes blinkCursor {
+      0%, 100% { border-color: var(--primary); }
+      50% { border-color: transparent; }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 1.2rem; }
+      .hero { margin: 2.5rem 0 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Efeitos de fundo -->
+  <div id="bg-image-layer"></div>
+  <canvas id="particles-canvas"></canvas>
+  <div class="cursor-glow" id="cursor-glow"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="container">
+    <header>
+      <div class="logo" id="logo-text">ARNF</div>
+      <div class="status-badge">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="db-status">Conectando...</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1><span id="hero-title-text" style="background:none;-webkit-text-fill-color:var(--text-main);">Bem-vindo ao</span> <span id="hero-highlight">ARNF</span></h1>
+        <div class="typewriter-wrapper">
+          Explorando <span id="typewriter"></span>
+        </div>
+      </section>
+
+      <!-- Grade carregada dinamicamente do Supabase -->
+      <section class="modules-grid" id="modules-grid">
+        <a href="config.html" class="module-card">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">⚙️</div>
+              <span class="card-tag">Admin</span>
+            </div>
+            <h2>Configurações</h2>
+            <p>Gerencie textos, cores, imagem de fundo, módulos e usuários.</p>
+          </div>
+          <div class="card-arrow">Acessar módulo →</div>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <p>© <span id="year"></span> <span id="footer-brand">ARNF</span> — Arquitetura Modular com GitHub, Supabase & Cloudinary.</p>
+    </footer>
+  </div>
+
+  <script>
+    // =====================================================
+    // CONFIGURAÇÃO DO SUPABASE (COLE SUAS CHAVES REAIS AQUI)
+    // =====================================================
+    const SUPABASE_URL = 'COLE_SUA_SUPABASE_URL_AQUI';
+    const SUPABASE_ANON_KEY = 'COLE_SUA_SUPABASE_ANON_KEY_AQUI';
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 1. Efeito de luz seguindo o mouse
+    const glow = document.getElementById('cursor-glow');
+    window.addEventListener('mousemove', (e) => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+
+    // 2. Efeito Máquina de Escrever dinâmico
+    let phrases = [
+      'desenvolvimento web.',
+      'sistemas modulares.',
+      'bancos em tempo real.',
+      'experiências interativas.'
+    ];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typeEl = document.getElementById('typewriter');
+
+    function typeEffect() {
+      if (!phrases.length) phrases = ['ARNF'];
+      const current = phrases[phraseIndex % phrases.length];
+
+      if (isDeleting) {
+        typeEl.textContent = current.substring(0, charIndex--);
+      } else {
+        typeEl.textContent = current.substring(0, charIndex++);
+      }
+
+      let speed = isDeleting ? 45 : 90;
+
+      if (!isDeleting && charIndex === current.length + 1) {
+        speed = 1800;
+        isDeleting = true;
+      } else if (isDeleting && charIndex < 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        speed = 400;
+      }
+
+      setTimeout(typeEffect, speed);
+    }
+    typeEffect();
+
+    // 3. Partículas interativas conectadas em Canvas
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles;
+    let particleColor = '#00f0ff';
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      if (clean.length !== 6) return `rgba(0, 240, 255, ${alpha})`;
+      const r = parseInt(clean.substring(0, 2), 16);
+      const g = parseInt(clean.substring(2, 4), 16);
+      const b = parseInt(clean.substring(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * 0.6;
+        this.vy = (Math.random() - 0.5) * 0.6;
+        this.radius = Math.random() * 2 + 1;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = hexToRgba(particleColor, 0.55);
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      resize();
+      const count = Math.min(Math.floor((width * height) / 14000), 90);
+      particles = Array.from({ length: count }, () => new Particle());
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.strokeStyle = hexToRgba(particleColor, 0.15 * (1 - dist / 130));
+            ctx.lineWidth = 0.8;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener('resize', initParticles);
+    initParticles();
+    animateParticles();
+
+    // =====================================================
+    // INTEGRAÇÃO EM TEMPO REAL COM O SUPABASE
+    // =====================================================
+    const statusDot = document.getElementById('status-dot');
+    const dbStatus = document.getElementById('db-status');
+
+    function applyHomeConfig(data) {
+      if (!data) return;
+
+      if (data.logo_text) {
+        document.getElementById('logo-text').textContent = data.logo_text;
+        document.getElementById('footer-brand').textContent = data.logo_text;
+        document.title = `${data.logo_text} | Portfólio Pessoal`;
+      }
+      if (data.hero_title) {
+        document.getElementById('hero-title-text').textContent = data.hero_title;
+      }
+      if (data.hero_highlight) {
+        document.getElementById('hero-highlight').textContent = data.hero_highlight;
+      }
+      if (Array.isArray(data.typewriter_phrases) && data.typewriter_phrases.length > 0) {
+        phrases = data.typewriter_phrases;
+        phraseIndex = 0;
+        charIndex = 0;
+        isDeleting = false;
+      }
+      if (data.primary_color) {
+        document.documentElement.style.setProperty('--primary', data.primary_color);
+        particleColor = data.primary_color;
+      }
+      if (data.secondary_color) {
+        document.documentElement.style.setProperty('--secondary', data.secondary_color);
+      }
+
+      const bgLayer = document.getElementById('bg-image-layer');
+      if (data.bg_image_url) {
+        bgLayer.style.backgroundImage = `url('${data.bg_image_url}')`;
+      } else {
+        bgLayer.style.backgroundImage = 'none';
+      }
+    }
+
+    function renderModules(modules) {
+      const grid = document.getElementById('modules-grid');
+      if (!modules || modules.length === 0) {
+        grid.innerHTML = `
+          <a href="config.html" class="module-card">
+            <div>
+              <div class="card-top">
+                <div class="card-icon">⚙️</div>
+                <span class="card-tag">Admin</span>
+              </div>
+              <h2>Configurações</h2>
+              <p>Nenhum módulo cadastrado ainda. Clique aqui para adicionar pelo painel.</p>
+            </div>
+            <div class="card-arrow">Acessar painel →</div>
+          </a>
+        `;
+        return;
+      }
+
+      grid.innerHTML = modules.map((mod) => {
+        const isSoon = (mod.badge || '').toLowerCase() === 'em breve';
+        return `
+          <a href="${mod.link}" class="module-card">
+            <div>
+              <div class="card-top">
+                <div class="card-icon">${mod.icon || '📦'}</div>
+                <span class="card-tag ${isSoon ? 'soon' : ''}">${mod.badge || 'Ativo'}</span>
+              </div>
+              <h2>${mod.title}</h2>
+              <p>${mod.description || ''}</p>
+            </div>
+            <div class="card-arrow">Acessar módulo →</div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    async function initSupabase() {
+      const isConfigured =
+        SUPABASE_URL &&
+        !SUPABASE_URL.includes('COLE_SUA') &&
+        SUPABASE_ANON_KEY &&
+        !SUPABASE_ANON_KEY.includes('COLE_SUA');
+
+      if (!isConfigured || !window.supabase) {
+        dbStatus.textContent = 'Modo Local (Configure as chaves)';
+        return;
+      }
+
+      const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      async function fetchHomeData() {
+        const [{ data: config }, { data: modules }] = await Promise.all([
+          sb.from('home_config').select('*').eq('id', 1).single(),
+          sb.from('home_modules').select('*').eq('active', true).order('sort_order', { ascending: true })
+        ]);
+
+        if (config) applyHomeConfig(config);
+        renderModules(modules || []);
+      }
+
+      try {
+        await fetchHomeData();
+        statusDot.classList.add('online');
+        dbStatus.textContent = 'Realtime Ativo';
+
+        // Escuta alterações em tempo real vindas do modulos/config.html
+        sb.channel('arnf-home-realtime')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'home_config' }, (payload) => {
+            if (payload.new) applyHomeConfig(payload.new);
+          })
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'home_modules' }, () => {
+            fetchHomeData();
+          })
+          .subscribe();
+      } catch (err) {
+        dbStatus.textContent = 'Erro ao conectar';
+        console.error('Erro Supabase:', err);
+      }
+    }
+
+    initSupabase();
+  </script>
+</body>
+</html>
