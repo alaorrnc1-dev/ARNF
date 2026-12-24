@@ -127,6 +127,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
       padding: 1rem 0;
       animation: slideDown 0.8s ease forwards;
     }
@@ -143,17 +145,30 @@
       animation: shine 4s linear infinite;
     }
 
+    .status-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
     .status-badge {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       background: var(--bg-card);
       border: 1px solid var(--border-glass);
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       backdrop-filter: blur(10px);
+      transition: border-color 0.25s ease;
+    }
+
+    .status-badge strong {
+      color: var(--text-main);
+      font-weight: 600;
     }
 
     .status-dot {
@@ -163,11 +178,23 @@
       background: #f59e0b;
       box-shadow: 0 0 10px #f59e0b;
       animation: pulse 2s infinite;
+      flex-shrink: 0;
     }
 
     .status-dot.online {
       background: #10b981;
       box-shadow: 0 0 10px #10b981;
+    }
+
+    .status-dot.offline {
+      background: #ef4444;
+      box-shadow: 0 0 10px #ef4444;
+      animation: none;
+    }
+
+    .status-dot.pending {
+      background: #f59e0b;
+      box-shadow: 0 0 10px #f59e0b;
     }
 
     /* Seção Hero */
@@ -350,6 +377,7 @@
     @media (max-width: 600px) {
       .container { padding: 1.2rem; }
       .hero { margin: 2.5rem 0 2rem; }
+      header { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -365,9 +393,23 @@
   <div class="container">
     <header>
       <div class="logo" id="logo-text">ARNF</div>
-      <div class="status-badge">
-        <span class="status-dot" id="status-dot"></span>
-        <span id="db-status">Conectando...</span>
+
+      <!-- Indicadores de Status: Servidor, Supabase e Cloudinary -->
+      <div class="status-group">
+        <div class="status-badge" title="Status do servidor / rede">
+          <span class="status-dot online" id="srv-dot"></span>
+          <span>Servidor: <strong id="srv-status">Online</strong></span>
+        </div>
+
+        <div class="status-badge" title="Status da conexão com o banco Supabase">
+          <span class="status-dot pending" id="sb-dot"></span>
+          <span>Supabase: <strong id="sb-status">Conectando...</strong></span>
+        </div>
+
+        <div class="status-badge" title="Status da configuração/conexão do Cloudinary">
+          <span class="status-dot pending" id="cld-dot"></span>
+          <span>Cloudinary: <strong id="cld-status">Verificando...</strong></span>
+        </div>
       </div>
     </header>
 
@@ -402,12 +444,67 @@
 
   <script>
     // =====================================================
-    // CONFIGURAÇÃO DO SUPABASE (COLE SUAS CHAVES REAIS AQUI)
+    // CONFIGURAÇÃO DO SUPABASE & CLOUDINARY (PADRÃO + LOCALSTORAGE)
     // =====================================================
-    const SUPABASE_URL = 'COLE_SUA_SUPABASE_URL_AQUI';
-    const SUPABASE_ANON_KEY = 'COLE_SUA_SUPABASE_ANON_KEY_AQUI';
+    const DEFAULT_KEYS = {
+      supabaseUrl: 'https://cgrylrrwiarcutdycxyt.supabase.co',
+      supabaseKey: 'sb_publishable_skQjD8GY1z3OVW-D-OSqdg_R_7UxjQb',
+      cloudinaryCloudName: '',
+      cloudinaryUploadPreset: ''
+    };
+
+    const STORAGE_KEY = 'arnf_api_keys_v1';
+
+    function getKeys() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        return {
+          supabaseUrl: saved.supabaseUrl || DEFAULT_KEYS.supabaseUrl,
+          supabaseKey: saved.supabaseKey || DEFAULT_KEYS.supabaseKey,
+          cloudinaryCloudName: saved.cloudinaryCloudName || DEFAULT_KEYS.cloudinaryCloudName,
+          cloudinaryUploadPreset: saved.cloudinaryUploadPreset || DEFAULT_KEYS.cloudinaryUploadPreset
+        };
+      } catch {
+        return { ...DEFAULT_KEYS };
+      }
+    }
+
+    const keys = getKeys();
+    const SUPABASE_URL = keys.supabaseUrl;
+    const SUPABASE_ANON_KEY = keys.supabaseKey;
 
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // =====================================================
+    // STATUS DO SERVIDOR, SUPABASE E CLOUDINARY
+    // =====================================================
+    function setStatus(prefix, state, text) {
+      const dot = document.getElementById(`${prefix}-dot`);
+      const label = document.getElementById(`${prefix}-status`);
+      if (!dot || !label) return;
+      dot.className = `status-dot ${state}`;
+      label.textContent = text;
+    }
+
+    function updateServerStatus() {
+      if (navigator.onLine) {
+        setStatus('srv', 'online', 'Conectado');
+      } else {
+        setStatus('srv', 'offline', 'Sem conexão');
+      }
+    }
+    window.addEventListener('online', updateServerStatus);
+    window.addEventListener('offline', updateServerStatus);
+    updateServerStatus();
+
+    async function checkCloudinaryStatus() {
+      if (!keys.cloudinaryCloudName || !keys.cloudinaryUploadPreset) {
+        setStatus('cld', 'pending', 'Não configurado');
+        return;
+      }
+      setStatus('cld', 'online', 'Configurado');
+    }
+    checkCloudinaryStatus();
 
     // 1. Efeito de luz seguindo o mouse
     const glow = document.getElementById('cursor-glow');
@@ -531,9 +628,6 @@
     // =====================================================
     // INTEGRAÇÃO EM TEMPO REAL COM O SUPABASE
     // =====================================================
-    const statusDot = document.getElementById('status-dot');
-    const dbStatus = document.getElementById('db-status');
-
     function applyHomeConfig(data) {
       if (!data) return;
 
@@ -565,6 +659,9 @@
       const bgLayer = document.getElementById('bg-image-layer');
       if (data.bg_image_url) {
         bgLayer.style.backgroundImage = `url('${data.bg_image_url}')`;
+        if (data.bg_image_url.includes('cloudinary.com')) {
+          setStatus('cld', 'online', 'Conectado');
+        }
       } else {
         bgLayer.style.backgroundImage = 'none';
       }
@@ -615,17 +712,21 @@
         !SUPABASE_ANON_KEY.includes('COLE_SUA');
 
       if (!isConfigured || !window.supabase) {
-        dbStatus.textContent = 'Modo Local (Configure as chaves)';
+        setStatus('sb', 'pending', 'Não configurado');
         return;
       }
 
       const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
       async function fetchHomeData() {
-        const [{ data: config }, { data: modules }] = await Promise.all([
+        const [{ data: config, error: cfgErr }, { data: modules, error: modErr }] = await Promise.all([
           sb.from('home_config').select('*').eq('id', 1).single(),
           sb.from('home_modules').select('*').eq('active', true).order('sort_order', { ascending: true })
         ]);
+
+        if (cfgErr && modErr) {
+          throw cfgErr;
+        }
 
         if (config) applyHomeConfig(config);
         renderModules(modules || []);
@@ -633,10 +734,9 @@
 
       try {
         await fetchHomeData();
-        statusDot.classList.add('online');
-        dbStatus.textContent = 'Realtime Ativo';
+        setStatus('sb', 'online', 'Conectado');
 
-        // Escuta alterações em tempo real vindas do modulos/config.html
+        // Escuta alterações em tempo real vindas do config.html
         sb.channel('arnf-home-realtime')
           .on('postgres_changes', { event: '*', schema: 'public', table: 'home_config' }, (payload) => {
             if (payload.new) applyHomeConfig(payload.new);
@@ -646,7 +746,7 @@
           })
           .subscribe();
       } catch (err) {
-        dbStatus.textContent = 'Erro ao conectar';
+        setStatus('sb', 'offline', 'Erro de conexão');
         console.error('Erro Supabase:', err);
       }
     }
