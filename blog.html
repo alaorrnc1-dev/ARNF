@@ -38,7 +38,6 @@
       overflow-x: hidden;
     }
 
-    /* Fundo */
     .orb {
       position: fixed;
       border-radius: 50%;
@@ -60,7 +59,6 @@
       padding: 1.5rem 1.5rem 3.5rem;
     }
 
-    /* Topbar */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -92,17 +90,8 @@
       text-decoration: none;
     }
 
-    .divider-v {
-      width: 1px;
-      height: 22px;
-      background: var(--border);
-    }
-
-    .module-label {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
+    .divider-v { width: 1px; height: 22px; background: var(--border); }
+    .module-label { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
 
     .topbar-actions {
       display: flex;
@@ -132,7 +121,6 @@
     .status-dot.online { background: var(--success); box-shadow: 0 0 8px var(--success); }
     .status-dot.offline { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
 
-    /* Hero */
     .hero {
       text-align: center;
       margin-bottom: 2rem;
@@ -155,7 +143,6 @@
       line-height: 1.55;
     }
 
-    /* Barra de filtros e busca */
     .controls-bar {
       display: flex;
       justify-content: space-between;
@@ -170,11 +157,7 @@
       backdrop-filter: blur(12px);
     }
 
-    .search-box {
-      flex: 1;
-      min-width: 220px;
-      position: relative;
-    }
+    .search-box { flex: 1; min-width: 220px; }
     .search-box input {
       width: 100%;
       background: var(--bg-input);
@@ -188,12 +171,7 @@
     }
     .search-box input:focus { border-color: var(--primary); }
 
-    .filter-chips {
-      display: flex;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
-
+    .filter-chips { display: flex; gap: 0.45rem; flex-wrap: wrap; }
     .chip-btn {
       padding: 0.48rem 0.9rem;
       border-radius: 999px;
@@ -205,14 +183,12 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .chip-btn:hover,
-    .chip-btn.active {
+    .chip-btn:hover, .chip-btn.active {
       background: color-mix(in srgb, var(--primary) 16%, transparent);
       color: var(--primary);
       border-color: color-mix(in srgb, var(--primary) 45%, transparent);
     }
 
-    /* Botões */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -229,22 +205,10 @@
       transition: transform 0.15s ease, opacity 0.2s ease;
     }
     .btn:hover { opacity: 0.92; transform: translateY(-1px); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), #00b8d4);
-      color: #06080d;
-    }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-    }
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-    }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #00b8d4); color: #06080d; }
+    .btn-secondary { background: rgba(255, 255, 255, 0.08); color: var(--text-main); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
 
-    /* Grade de Posts */
     .posts-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
@@ -283,13 +247,7 @@
       gap: 0.7rem;
     }
 
-    .post-meta-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
+    .post-meta-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
     .tag-badge {
       font-size: 0.7rem;
       text-transform: uppercase;
@@ -300,18 +258,8 @@
       color: var(--primary);
       border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
     }
-
-    .post-date {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    .post-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.25rem;
-      line-height: 1.3;
-    }
-
+    .post-date { font-size: 0.76rem; color: var(--text-muted); }
+    .post-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; line-height: 1.3; }
     .post-excerpt {
       font-size: 0.88rem;
       color: var(--text-muted);
@@ -331,18 +279,9 @@
       align-items: center;
       gap: 0.5rem;
     }
-
-    .post-author {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
+    .post-author { font-size: 0.8rem; color: var(--text-muted); }
     .post-author strong { color: var(--text-main); }
-
-    .post-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
+    .post-actions { display: flex; align-items: center; gap: 0.45rem; }
 
     .icon-action-btn {
       display: inline-flex;
@@ -357,21 +296,17 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .icon-action-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
+    .icon-action-btn:hover { border-color: var(--primary); color: var(--primary); }
     .icon-action-btn.liked {
       border-color: rgba(239, 68, 68, 0.5);
       background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
     }
 
-    /* Modais */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 5, 10, 0.8);
+      background: rgba(3, 5, 10, 0.82);
       backdrop-filter: blur(8px);
       z-index: 90;
       display: flex;
@@ -379,7 +314,6 @@
       justify-content: center;
       padding: 1.2rem;
     }
-
     .modal-box {
       width: 100%;
       max-width: 780px;
@@ -391,7 +325,6 @@
       padding: 1.75rem;
       box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65);
     }
-
     .modal-header {
       display: flex;
       justify-content: space-between;
@@ -399,10 +332,7 @@
       gap: 1rem;
       margin-bottom: 1.25rem;
     }
-    .modal-header h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.45rem;
-    }
+    .modal-header h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.45rem; }
     .close-btn {
       width: 36px;
       height: 36px;
@@ -415,21 +345,9 @@
       flex-shrink: 0;
     }
 
-    /* Formulários */
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      margin-bottom: 1rem;
-    }
-    .field label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-    .field input,
-    .field textarea,
-    .field select {
+    .field { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+    .field label { font-size: 0.82rem; color: var(--text-muted); font-weight: 500; }
+    .field input, .field textarea, .field select {
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -439,36 +357,11 @@
       font-size: 0.92rem;
       outline: none;
     }
-    .field input:focus,
-    .field textarea:focus,
-    .field select:focus {
-      border-color: var(--primary);
-    }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--primary); }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
 
-    .form-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-    }
-
-    /* Debate / Comentários */
-    .detail-cover {
-      width: 100%;
-      max-height: 300px;
-      object-fit: cover;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      margin-bottom: 1.2rem;
-    }
-
-    .detail-content {
-      color: #dbe4f0;
-      line-height: 1.72;
-      font-size: 0.95rem;
-      white-space: pre-wrap;
-      margin-bottom: 1.25rem;
-    }
-
+    .detail-cover { width: 100%; max-height: 300px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 1.2rem; }
+    .detail-content { color: #dbe4f0; line-height: 1.72; font-size: 0.95rem; white-space: pre-wrap; margin-bottom: 1.25rem; }
     .detail-toolbar {
       display: flex;
       justify-content: space-between;
@@ -481,12 +374,7 @@
       margin-bottom: 1.35rem;
     }
 
-    .comments-section h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.15rem;
-      margin-bottom: 1rem;
-    }
-
+    .comments-section h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; margin-bottom: 1rem; }
     .comment-item {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
@@ -499,33 +387,12 @@
       border-left: 2px solid var(--primary);
       background: rgba(0, 240, 255, 0.03);
     }
-    .comment-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.4rem;
-      font-size: 0.8rem;
-    }
+    .comment-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; font-size: 0.8rem; }
     .comment-author { font-weight: 600; color: var(--primary); }
     .comment-time { color: var(--text-muted); }
-    .comment-text {
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: var(--text-main);
-      white-space: pre-wrap;
-    }
-    .comment-actions {
-      margin-top: 0.55rem;
-      display: flex;
-      gap: 0.75rem;
-    }
-    .reply-link {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
+    .comment-text { font-size: 0.9rem; line-height: 1.55; color: var(--text-main); white-space: pre-wrap; }
+    .comment-actions { margin-top: 0.55rem; display: flex; gap: 0.75rem; }
+    .reply-link { background: none; border: none; color: var(--text-muted); font-size: 0.78rem; cursor: pointer; }
     .reply-link:hover { color: var(--primary); }
 
     .reply-indicator {
@@ -543,14 +410,28 @@
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 3rem 1.5rem;
+      padding: 2.5rem 1.5rem;
       background: var(--bg-panel);
       border: 1px dashed var(--border);
       border-radius: 18px;
       color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .error-detail {
+      margin-top: 0.85rem;
+      display: inline-block;
+      text-align: left;
+      max-width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      word-break: break-word;
     }
 
-    /* Toast */
     #toast {
       position: fixed;
       bottom: 1.5rem;
@@ -583,7 +464,6 @@
   <div class="orb orb-2"></div>
 
   <div class="container">
-    <!-- Topbar -->
     <header class="topbar">
       <div class="topbar-left">
         <a href="index.html" class="logo" id="logo-text">ARNF</a>
@@ -592,7 +472,7 @@
       </div>
 
       <div class="topbar-actions">
-        <div class="status-pill">
+        <div class="status-pill" id="status-pill" title="Status da conexão com o Supabase">
           <span class="status-dot" id="sb-dot"></span>
           <span id="sb-status">Conectando...</span>
         </div>
@@ -601,13 +481,11 @@
       </div>
     </header>
 
-    <!-- Hero -->
     <section class="hero">
       <h1>Projetos & <span>Debates</span></h1>
-      <p>Publique suas ideias, mostre a arquitetura dos seus projetos, curta e participe de discussões técnicas em tempo real com a comunidade.</p>
+      <p>Publique suas ideias, mostre a arquitetura dos seus projetos, curta e participe de discussões técnicas em tempo real.</p>
     </section>
 
-    <!-- Busca & Filtros -->
     <div class="controls-bar">
       <div class="search-box">
         <input type="search" id="search-input" placeholder="Buscar projeto por título, tecnologia ou autor..." />
@@ -622,7 +500,6 @@
       </div>
     </div>
 
-    <!-- Lista de Projetos -->
     <main class="posts-grid" id="posts-grid">
       <div class="empty-state">Carregando projetos...</div>
     </main>
@@ -683,7 +560,7 @@
     </div>
   </div>
 
-  <!-- MODAL: DETALHES + DEBATE / COMENTÁRIOS -->
+  <!-- MODAL: DETALHES + DEBATE -->
   <div id="detail-modal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
@@ -706,7 +583,6 @@
         <button class="btn btn-danger hidden" id="detail-delete-btn">Excluir Post</button>
       </div>
 
-      <!-- Seção de Comentários / Debate -->
       <section class="comments-section">
         <h3>💬 Debate & Comentários (<span id="detail-comments-count">0</span>)</h3>
 
@@ -737,7 +613,7 @@
 
   <script>
     // =====================================================
-    // CONFIGURAÇÃO SUPABASE & CLOUDINARY (SINCRONIZADO COM config.html)
+    // CONEXÃO SUPABASE (USANDO AS CHAVES PADRÃO DO PROJETO)
     // =====================================================
     const DEFAULT_KEYS = {
       supabaseUrl: 'https://cgrylrrwiarcutdycxyt.supabase.co',
@@ -752,10 +628,10 @@
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
         return {
-          supabaseUrl: saved.supabaseUrl || DEFAULT_KEYS.supabaseUrl,
-          supabaseKey: saved.supabaseKey || DEFAULT_KEYS.supabaseKey,
-          cloudinaryCloudName: saved.cloudinaryCloudName || DEFAULT_KEYS.cloudinaryCloudName,
-          cloudinaryUploadPreset: saved.cloudinaryUploadPreset || DEFAULT_KEYS.cloudinaryUploadPreset
+          supabaseUrl: (saved.supabaseUrl || DEFAULT_KEYS.supabaseUrl).trim(),
+          supabaseKey: (saved.supabaseKey || DEFAULT_KEYS.supabaseKey).trim(),
+          cloudinaryCloudName: (saved.cloudinaryCloudName || DEFAULT_KEYS.cloudinaryCloudName).trim(),
+          cloudinaryUploadPreset: (saved.cloudinaryUploadPreset || DEFAULT_KEYS.cloudinaryUploadPreset).trim()
         };
       } catch {
         return { ...DEFAULT_KEYS };
@@ -771,14 +647,19 @@
     let currentPostId = null;
     let replyParentId = null;
     let isLoggedAdmin = false;
+    let likedSet = new Set();
 
-    const likedSet = new Set(JSON.parse(localStorage.getItem(LIKED_KEY) || '[]'));
+    try {
+      likedSet = new Set(JSON.parse(localStorage.getItem(LIKED_KEY) || '[]'));
+    } catch {
+      likedSet = new Set();
+    }
 
     const toastEl = document.getElementById('toast');
     function showToast(msg, isError = false) {
       toastEl.textContent = msg;
       toastEl.className = isError ? 'show error' : 'show';
-      setTimeout(() => (toastEl.className = ''), 3500);
+      setTimeout(() => (toastEl.className = ''), 3800);
     }
 
     function escapeHtml(str) {
@@ -792,64 +673,93 @@
     function formatDate(iso) {
       if (!iso) return '';
       return new Date(iso).toLocaleDateString('pt-BR', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
       });
     }
 
-    // Aplica cores da home_config para manter o tema unificado
+    function setStatus(state, text) {
+      const dot = document.getElementById('sb-dot');
+      const label = document.getElementById('sb-status');
+      dot.className = 'status-dot' + (state ? ' ' + state : '');
+      label.textContent = text;
+    }
+
     async function loadThemeFromHomeConfig() {
-      const { data } = await sb.from('home_config').select('logo_text, primary_color, secondary_color').eq('id', 1).single();
-      if (!data) return;
-      if (data.logo_text) document.getElementById('logo-text').textContent = data.logo_text;
-      if (data.primary_color) document.documentElement.style.setProperty('--primary', data.primary_color);
-      if (data.secondary_color) document.documentElement.style.setProperty('--secondary', data.secondary_color);
+      try {
+        const { data } = await sb.from('home_config').select('logo_text, primary_color, secondary_color').eq('id', 1).maybeSingle();
+        if (!data) return;
+        if (data.logo_text) document.getElementById('logo-text').textContent = data.logo_text;
+        if (data.primary_color) document.documentElement.style.setProperty('--primary', data.primary_color);
+        if (data.secondary_color) document.documentElement.style.setProperty('--secondary', data.secondary_color);
+      } catch (e) {
+        console.warn('home_config ignorado:', e);
+      }
     }
 
     async function checkAdminSession() {
-      const { data: { session } } = await sb.auth.getSession();
-      isLoggedAdmin = !!session;
+      try {
+        const { data: { session } } = await sb.auth.getSession();
+        isLoggedAdmin = !!session;
+      } catch {
+        isLoggedAdmin = false;
+      }
     }
 
     // =====================================================
-    // LISTAGEM DE POSTS
+    // CARREGAMENTO ISOLADO (COMENTÁRIOS NÃO TRAVAM POSTS)
     // =====================================================
     async function loadPosts() {
-      const sbDot = document.getElementById('sb-dot');
-      const sbStatus = document.getElementById('sb-status');
-
       try {
-        const [{ data: posts, error }, { data: comments }] = await Promise.all([
-          sb.from('blog_posts').select('*').order('created_at', { ascending: false }),
-          sb.from('blog_comments').select('post_id')
-        ]);
+        const postsRes = await sb
+          .from('blog_posts')
+          .select('*')
+          .order('created_at', { ascending: false });
 
-        if (error) throw error;
+        if (postsRes.error) throw postsRes.error;
 
+        allPosts = postsRes.data || [];
+        setStatus('online', 'Supabase Conectado');
+
+        // Carrega contagem de comentários sem bloquear a listagem
+        const commentsRes = await sb.from('blog_comments').select('post_id');
         commentsCountMap = {};
-        (comments || []).forEach((c) => {
-          commentsCountMap[c.post_id] = (commentsCountMap[c.post_id] || 0) + 1;
-        });
+        if (!commentsRes.error && Array.isArray(commentsRes.data)) {
+          commentsRes.data.forEach((c) => {
+            commentsCountMap[c.post_id] = (commentsCountMap[c.post_id] || 0) + 1;
+          });
+        } else if (commentsRes.error) {
+          console.warn('Aviso blog_comments:', commentsRes.error.message);
+        }
 
-        allPosts = posts || [];
-        sbDot.className = 'status-dot online';
-        sbStatus.textContent = 'Realtime Ativo';
         renderPosts();
       } catch (err) {
-        sbDot.className = 'status-dot offline';
-        sbStatus.textContent = 'Erro Supabase';
+        const msg = err?.message || JSON.stringify(err);
+        const code = err?.code ? ` (${err.code})` : '';
+        setStatus('offline', 'Erro Supabase');
         console.error('Erro blog_posts:', err);
+
         document.getElementById('posts-grid').innerHTML = `
           <div class="empty-state">
-            Não foi possível carregar os projetos.<br />
-            Verifique se as tabelas <code>blog_posts</code> e <code>blog_comments</code> foram criadas no Supabase.
+            Não foi possível carregar a tabela <code>blog_posts</code> do Supabase.<br />
+            <div class="error-detail">
+              <strong>Detalhe do erro${escapeHtml(code)}:</strong> ${escapeHtml(msg)}<br />
+              <strong>URL ativa:</strong> ${escapeHtml(keys.supabaseUrl)}
+            </div>
+            <div style="margin-top:1rem;">
+              <button class="btn btn-secondary" onclick="loadPosts()">🔄 Tentar novamente</button>
+              <button class="btn btn-danger" onclick="resetLocalKeys()">🧹 Limpar chaves salvas</button>
+            </div>
           </div>
         `;
       }
     }
+
+    window.resetLocalKeys = () => {
+      localStorage.removeItem(STORAGE_KEY);
+      showToast('Chaves limpas! Recarregando...');
+      setTimeout(() => location.reload(), 600);
+    };
 
     function renderPosts() {
       const grid = document.getElementById('posts-grid');
@@ -867,7 +777,7 @@
       });
 
       if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-state">Nenhum projeto encontrado. Clique em <strong>+ Postar Projeto</strong> para abrir o primeiro debate!</div>`;
+        grid.innerHTML = `<div class="empty-state">Nenhum projeto publicado ainda. Clique em <strong>+ Postar Projeto</strong> para iniciar o primeiro debate!</div>`;
         return;
       }
 
@@ -906,7 +816,6 @@
       }).join('');
     }
 
-    // Filtros
     document.getElementById('search-input').addEventListener('input', renderPosts);
     document.querySelectorAll('#category-filters .chip-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -940,13 +849,11 @@
       }
 
       const { error } = await sb.from('blog_posts').update({ likes_count: nextLikes }).eq('id', postId);
-      if (error) {
-        showToast('Erro ao atualizar curtida.', true);
-      }
+      if (error) showToast('Erro ao curtir: ' + error.message, true);
     };
 
     // =====================================================
-    // MODAL: NOVO POST + UPLOAD CLOUDINARY
+    // NOVO POST + CLOUDINARY
     // =====================================================
     const newPostModal = document.getElementById('new-post-modal');
     const closeNewPost = () => newPostModal.classList.add('hidden');
@@ -1009,7 +916,7 @@
     });
 
     // =====================================================
-    // MODAL: DETALHES + DEBATE / COMENTÁRIOS
+    // DETALHES & COMENTÁRIOS
     // =====================================================
     const detailModal = document.getElementById('detail-modal');
     document.getElementById('close-detail').addEventListener('click', () => {
@@ -1084,7 +991,7 @@
         .order('created_at', { ascending: true });
 
       if (error) {
-        list.innerHTML = `<div style="color:#fca5a5;font-size:0.88rem;">Erro ao carregar debate: ${error.message}</div>`;
+        list.innerHTML = `<div style="color:#fca5a5;font-size:0.88rem;">Erro ao carregar debate: ${escapeHtml(error.message)}</div>`;
         return;
       }
 
@@ -1174,15 +1081,21 @@
     // REALTIME
     // =====================================================
     function initRealtime() {
-      sb.channel('arnf-blog-realtime')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'blog_posts' }, () => loadPosts())
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'blog_comments' }, (payload) => {
-          loadPosts();
-          if (currentPostId && (payload.new?.post_id === currentPostId || payload.old?.post_id === currentPostId)) {
-            loadComments(currentPostId);
-          }
-        })
-        .subscribe();
+      try {
+        sb.channel('arnf-blog-realtime')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'blog_posts' }, () => loadPosts())
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'blog_comments' }, (payload) => {
+            loadPosts();
+            if (currentPostId && (payload.new?.post_id === currentPostId || payload.old?.post_id === currentPostId)) {
+              loadComments(currentPostId);
+            }
+          })
+          .subscribe((status) => {
+            if (status === 'SUBSCRIBED') setStatus('online', 'Realtime Ativo');
+          });
+      } catch (e) {
+        console.warn('Realtime indisponível:', e);
+      }
     }
 
     (async () => {
